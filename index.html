@@ -217,13 +217,13 @@
           </article>
 
           <article class="fcard">
-            <span class="tag">Soon to serve</span>
+            <span class="tag">NOW AVAILABLE</span>
             <div class="fimg">
-              <img src="assets/angels_toppers.jpg" alt="Angels Toppers, coming soon" loading="lazy">
+              <img src="assets/Toppers.jpg" alt="Angels Rice Toppers: Hungarian Sausage, Hotdog, and Burger Steak" loading="lazy">
             </div>
             <div class="in">
-              <h3>Angels Toppers</h3>
-              <p>Something special is on the way! Check back soon, and explore the Now Available menu for today's favorites.</p>
+              <h3>Angels Rice Toppers</h3>
+              <p>Rice bowls topped with Hungarian Sausage (₱85), Hotdog (₱65), or Burger Steak (₱80). Siomai and Longganisa are coming soon.</p>
             </div>
           </article>
         </div>
@@ -678,6 +678,30 @@
                 <div class="row">
                   <span class="price"></span>
                   <button class="add" data-add="hotdog" aria-label="Add Overload Hotdog with Sili Con Carne to order">+ Add</button>
+                </div>
+              </div>
+            </article>
+
+            <article class="card" data-c="Special">
+              <div class="pic" data-e="🍚">
+                <img src="assets/Toppers.jpg" alt="Angels Rice Toppers: Hungarian Sausage, Hotdog, and Burger Steak" loading="lazy" width="400" height="300">
+              </div>
+              <div class="in">
+                <span class="cat">Special</span>
+                <h3>Angels Rice Toppers</h3>
+                <p>Choose a hearty rice bowl topped with Hungarian Sausage, Hotdog, or Burger Steak. Siomai and Longganisa are coming soon.</p>
+                <div class="topper-order">
+                  <label for="rice-topper-choice">Choose your toppers</label>
+                  <select class="topper-select" id="rice-topper-choice" aria-label="Choose your rice topper">
+                    <option value="" selected>Choose your toppers</option>
+                    <option value="rice-topper-hungarian" data-order-name="Rice Topper: Hungarian Sausage" data-price="85">Hungarian Sausage</option>
+                    <option value="rice-topper-hotdog" data-order-name="Rice Topper: Hotdog" data-price="65">Hotdog</option>
+                    <option value="rice-topper-burger-steak" data-order-name="Rice Topper: Burger Steak" data-price="80">Burger Steak</option>
+                  </select>
+                  <div class="row">
+                    <span class="price topper-price" aria-live="polite" hidden></span>
+                    <button class="add topper-add" type="button" aria-label="Choose a rice topper first" disabled>+ Add to cart</button>
+                  </div>
                 </div>
               </div>
             </article>
