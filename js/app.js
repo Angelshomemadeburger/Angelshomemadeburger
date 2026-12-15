@@ -115,6 +115,7 @@
 
   $$('.card').forEach(card => {
     const sizeButtons = $$('[data-add][data-order-name][data-price]', card);
+    const topperSelect = $('.topper-select', card);
     if (sizeButtons.length) {
       sizeButtons.forEach(b =>
         registerItem({
@@ -123,6 +124,16 @@
           c: card.dataset.c,
           p: Number(b.dataset.price)
         }));
+    } else if (topperSelect) {
+      $$('option[value]', topperSelect).forEach(option => {
+        if (!option.value) return;
+        registerItem({
+          id: option.value,
+          n: option.dataset.orderName,
+          c: card.dataset.c,
+          p: Number(option.dataset.price)
+        });
+      });
     } else {
       registerItem({
         id: card.dataset.id,
@@ -133,6 +144,28 @@
     }
     const price = $('.price', card);
     if (price && card.dataset.p) price.textContent = peso(Number(card.dataset.p));
+  });
+
+  $$('.topper-select').forEach(select => {
+    const card = select.closest('.card');
+    const price = $('.topper-price', card);
+    const addButton = $('.topper-add', card);
+
+    select.addEventListener('change', () => {
+      const option = select.selectedOptions[0];
+      const selected = Boolean(option.value);
+      price.textContent = selected ? peso(Number(option.dataset.price)) : '';
+      price.hidden = !selected;
+      addButton.disabled = !selected;
+
+      if (selected) {
+        addButton.dataset.add = option.value;
+        addButton.setAttribute('aria-label', `Add ${option.dataset.orderName} to order`);
+      } else {
+        delete addButton.dataset.add;
+        addButton.setAttribute('aria-label', 'Choose a rice topper first');
+      }
+    });
   });
 
   friesItems.forEach(registerItem);
