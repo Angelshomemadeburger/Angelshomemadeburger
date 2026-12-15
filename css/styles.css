@@ -703,6 +703,11 @@ nav {
   transform: scale(1.05);
 }
 
+.add:disabled {
+  opacity: .55;
+  cursor: not-allowed;
+}
+
 /* Add-button confirmation flash */
 .add.just-added {
   background: #4ade80;
